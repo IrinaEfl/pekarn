@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Golden Crust Bakery — свежая выпечка каждый день</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      --bg: #faf6f1;
+      --text: #3d3028;
+      --accent: #eab676;
+      --accent-dark: #d69339;
+      --muted: #7b6a5b;
+      --border: #e0d5c7;
+      --card: #fffaf3;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    /* HEADER --------------------------------------------- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-radius: 15px;
+      background: var(--accent);
+      color: #fff;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    header .logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 14px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: 0.2s ease;
+    }
+
+    nav a:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .btn-header {
+      background: #fff;
+      color: var(--accent-dark);
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .btn-header:hover { background: #fdf5e6; }
+
+    /* HERO ------------------------------------------------ */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+      align-items: center;
+    }
+
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .hero h1 {
+      font-size: 34px;
+      margin-bottom: 12px;
+      line-height: 1.2;
+      color: var(--accent-dark);
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      max-width: 450px;
+      font-size: 16px;
+    }
+
+    .btn-main {
+      padding: 10px 18px;
+      background: linear-gradient(to right, #eab676, #d69339);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(214,147,57,0.3);
+    }
+
+    .hero-photo {
+      background-image: url('https://images.pexels.com/photos/1721933/pexels-photo-1721933.jpeg?auto=compress&cs=tinysrgb&w=1600');
+      background-size: cover;
+      background-position: center;
+      height: 260px;
+      border-radius: 14px;
+      border: 2px solid var(--accent);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.15);
+    }
+
+    /* PRODUCTS ------------------------------------------- */
+    .section {
+      margin-top: 40px;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin-bottom: 12px;
+      color: var(--accent-dark);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 14px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      transition: 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .product-photo {
+      height: 150px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .product-name {
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+
+    .product-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .product-price {
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    /*
+    color: var(--accent-dark);
+    }
+
+    /* CONTACT -------------------------------------------- */
+    form {
+      margin-top: 20px;
+      display: grid;
+      gap: 10px;
+      max-width: 450px;
+    }
+
+    label {
+      font-size: 14px;
+      margin-bottom: -4px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    button[type=submit] {
+      padding: 10px 18px;
+      background: var(--accent-dark);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Golden Crust Bakery</div>
+
+    <nav>
+      <a href="#products">Наши изделия</a>
+      <a href="#contact">Заказ</a>
+    </nav>
+
+    <button class="btn-header" onclick="scrollToContact()">Заказать</button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <h1>Свежий хлеб и выпечка — каждый день</h1>
+      <p>
+        Натуральные ингредиенты, классические рецепты, тёплый вкус.  
+        Мы создаём хлеб, который согревает душу.
+      </p>
+      <button class="btn-main" onclick="scrollToProducts()">Посмотреть ассортимент</button>
+    </div>
+
+    <div class="hero-photo"></div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="products">
+    <h2>Популярная выпечка</h2>
+
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="product-photo" style="background-image:url('https://images.pexels.com/photos/2434/bread-food-snack-loaf.jpg');"></div>
+        <div class="product-name">Хлеб деревенский</div>
+        <div class="product-desc">На закваске, с хрустящей коркой.</div>
+        <div class="product-price">170 ₽</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-photo" style="background-image:url('https://images.pexels.com/photos/302680/pexels-photo-302680.jpeg');"></div>
+        <div class="product-name">Булочка с корицей</div>
+        <div class="product-desc">Сладкая, мягкая и очень ароматная.</div>
+        <div class="product-price">95 ₽</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-photo" style="background-image:url('https://images.pexels.com/photos/1565982/pexels-photo-1565982.jpeg');"></div>
+        <div class="product-name">Круассан сливочный</div>
+        <div class="product-desc">Слоёный, нежный, прямо из печи.</div>
+        <div class="product-price">120 ₽</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-photo" style="background-image:url('https://images.pexels.com/photos/461060/pexels-photo-461060.jpeg');"></div>
+        <div class="product-name">Печенье шоколадное</div>
+        <div class="product-desc">С кусочками тёмного шоколада.</div>
+        <div class="product-price">80 ₽</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <h2>Сделать заказ</h2>
+
+    <form onsubmit="sendOrder(event)">
+      <label>Имя</label>
+      <input id="name" required placeholder="Ваше имя"/>
+
+      <label>Телефон</label>
+      <input id="phone" required placeholder="+7 (___) ___-__-__"/>
+
+      <label>Комментарий</label>
+      <textarea id="msg" placeholder="Ваш заказ или пожелания" required></textarea>
+
+      <button type="submit">Отправить</button>
+      <div id="formNote" style="font-size:14px;margin-top:6px;"></div>
+    </form>
+  </section>
+
+  <footer>
+    Golden Crust Bakery © 2025 — демонстрационный сайт для Docker
+  </footer>
+
+</div>
+
+<script>
+function scrollToProducts() {
+  document.querySelector("#products").scrollIntoView({ behavior: "smooth" });
+}
+
+function scrollToContact() {
+  document.querySelector("#contact").scrollIntoView({ behavior: "smooth" });
+}
+
+async function sendOrder(e) {
+  e.preventDefault();
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const msg = document.getElementById("msg").value.trim();
+  const note = document.getElementById("formNote");
+
+  try {
+    const res = await fetch("/api/order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, phone, msg })
+    });
+
+    const data = await res.json();
+    note.style.color = data.ok ? "#16a34a" : "#dc2626";
+    note.textContent = data.message;
+
+  } catch (err) {
+    note.style.color = "#dc2626";
+    note.textContent = "Ошибка соединения с сервером.";
+  }
+}
+</script>
+
+</body>
+</html>
